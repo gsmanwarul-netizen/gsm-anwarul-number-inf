@@ -1,0 +1,51 @@
+<script>
+async function check(){
+  let num = document.getElementById("number").value;
+  let resultDiv = document.getElementById("result");
+
+  if(num.length !== 10){
+    resultDiv.innerHTML = "❌ Invalid Number";
+    return;
+  }
+
+  resultDiv.innerHTML = "🔎 Searching...";
+
+  try{
+    // 🔥 CORS Proxy use kiya
+    let apiUrl = "https://new-num-info.vercel.app/?key=haque&number=" + num;
+    let proxy = "https://api.allorigins.win/raw?url=";
+
+    let response = await fetch(proxy + encodeURIComponent(apiUrl));
+    let data = await response.json();
+
+    if(data.status === "success" && data.results.length > 0){
+
+      let r = data.results[0];
+
+      let output = `
+✅ Information Found
+
+🔢 Number: ${num}
+━━━━━━━━━━━━━━━━━━━━━━
+
+* 👤 Name: ${r.name || "N/A"}
+* 👨‍🦳 Father: ${r.fname || "N/A"}
+* 📱 Mobile: ${r.mobile || num}
+* 🆔 ID: ${r.id || "N/A"}
+* 🏠 Address: ${r.address || "N/A"}
+* 📍 Circle: ${r.circle || "N/A"}
+
+━━━━━━━━━━━━━━━━━━━━━━
+`;
+
+      resultDiv.innerHTML = output;
+
+    }else{
+      resultDiv.innerHTML = "❌ No Data Found";
+    }
+
+  }catch(e){
+    resultDiv.innerHTML = "⚠️ API Still Blocked";
+  }
+}
+</script>
